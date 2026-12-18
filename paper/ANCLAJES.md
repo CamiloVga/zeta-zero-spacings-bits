@@ -1,9 +1,9 @@
-# Anclajes del paper «Measuring in bits what transformers learn from Riemann zeta zero spacings beyond random matrix theory» (versión 4)
+# Anclajes del paper «Measuring in bits what transformers learn from Riemann zeta zero spacings beyond random matrix theory» (versión 5)
 
 Rutas relativas a `sites/investigacion/ideas/2026-12_primos/z1-ceros-vs-gue/` salvo que se indique otra cosa.
 `cifras.json` = `paper/materiales/cifras.json`. Las líneas de `HALLAZGOS.md` son las de la versión corregida el
 2026-12-18 en la rama `feature/paper-zeta-v3` (H3 ganó 3 líneas: las referencias desde la línea 66 se corrieron +3). Todas las cifras son de entrenamiento o validación; ninguna usa la
-partición de prueba. La v4, como la v2 y la v3, es solo del caso zeta: el caso PRISM salió del paper (ver §5).
+partición de prueba. La v5, como la v2, la v3 y la v4, es solo del caso zeta: el caso PRISM salió del paper (ver §5).
 
 ## 1. Cifras
 
@@ -21,9 +21,9 @@ partición de prueba. La v4, como la v2 y la v3, es solo del caso zeta: el caso 
 | Tramos de 20.000; patrón E,E,E,V,P; purga de 512 a cada lado de cada frontera entre particiones | §4.1 | HALLAZGOS.md:34; experimental_log.md:5-7; scripts/modelo.py:6,15-18 | — |
 | 1.250 matrices Haar N = 2048, 80 % interior, 60/20/20 por matriz | §4.2 | HALLAZGOS.md:35; experimental_log.md:8-9 | — |
 | Segunda serie independiente de 1.250 matrices para el control CUE contra CUE | §3.5, §4.2 | experimental_log.md:9 | generada; control no corrido |
-| N_eff 2,16–2,80 en el bloque A (sustituye a «≈2–5» de la v2) | §4.2, §5 (limitación 5), Apéndice A | `paper/v4/scripts/recalculo.py` (salida en `recalculo.txt`) | extrapolación formal de una aproximación heurística asintótica (v4) |
+| N_eff 2,16–2,80 en el bloque A (sustituye a «≈2–5» de la v2) | §4.2, §5 (limitación 5), Apéndice A | `paper/v5/scripts/recalculo.py` (salida en `recalculo.txt`) | extrapolación formal de una aproximación heurística asintótica (v4) |
 | N_eff ≈ 7,74 y 11,30 en las comparaciones de Bogomolny et al. (2006) | §2, §4.2, §5 (limitación 5) | bogomolny2006, arXiv:math/0602270, §4 (Neff = 7,7376 cerca de E = 2,504·10^15; 11,2976 cerca de E = 1,307·10^22) | literatura; leído en el PDF el 2026-12-18 |
-| 276.632 (2 capas) y 541.592 (4 capas) parámetros; contexto 64, ancho 128, mezcla de 8 logísticas | §4.3, Apéndice A | `paper/v4/scripts/parametros.py` sobre `scripts/modelo.py:70-86` (salida en `parametros.txt`); experimental_log.md:10-12; PLAN_ANALISIS.md:47-49 | recálculo v4; sustituye a «~1 M» (PLAN_ANALISIS.md:47 no se edita) |
+| 276.632 (2 capas) y 541.592 (4 capas) parámetros; contexto 64, ancho 128, mezcla de 8 logísticas | §4.3, Apéndice A | `paper/v5/scripts/parametros.py` sobre `scripts/modelo.py:70-86` (salida en `parametros.txt`); experimental_log.md:10-12; PLAN_ANALISIS.md:47-49 | recálculo v4; sustituye a «~1 M» (PLAN_ANALISIS.md:47 no se edita) |
 | Rejilla tasa {3e-4, 1e-3} × capas {2, 4} | §4.3 | PLAN_ANALISIS.md:49; HALLAZGOS.md:36 | — |
 | 10.000 pasos, lote 1.024, T4, 2 semillas | §4.3 | experimental_log.md:13-14; HALLAZGOS.md:36 | 2 semillas (reserva) |
 | Cinco semillas en el diseño registrado | §5 | PLAN_ANALISIS.md:68 | — |
@@ -32,7 +32,7 @@ partición de prueba. La v4, como la v2 y la v3, es solo del caso zeta: el caso 
 | Sustituto «solo primos»; propuesto por la revisión Sonnet de la v4 | Abstract, §3.5, §4.7 | PLAN_ANALISIS.md:181-185; REVISION_5_sonnet.md:82 | borrador v5; no corrido |
 | Regla de decisión v5 (fuga, sustituto ≥ 90 %, CUE contra CUE ≈ 0) | §4.7 | PLAN_ANALISIS.md:224-228 | borrador no fijado |
 | Placebos compuestos no nulos (ambas revisiones de la v4) | §3.5, §4.7, §6, Tabla 1 | REVISION_4_codex.md:22; REVISION_5_sonnet.md:37-38 | — |
-| Sonda lineal propuesta como exploratoria en la v4 | §4.6 | PLAN_ANALISIS.md:130 | v4 rechazada; no corrida |
+| Sonda lineal propuesta como exploratoria en la v4 | §4.6 | PLAN_ANALISIS.md:130 | v4 no fijada; no corrida |
 | G_ζ = 2,19 bits (transformer) | Abstract, §1, §4.5, Fig. 1, §8 | HALLAZGOS.md:27; cifras.json:294 | validación; mejor valor de la rejilla (ya no «cota inferior»: ver §6) |
 | G_CUE = 0,156 bits (transformer) | Abstract, §1, §4.5, §8 | HALLAZGOS.md:27; cifras.json:299 | validación |
 | AR(64): 0,6154 frente a 0,1455 | §4.5, Fig. 1 | HALLAZGOS.md:28-29 (corregido); cifras.json:295,300 | validación; la v1 decía 0,15 |
@@ -53,10 +53,16 @@ partición de prueba. La v4, como la v2 y la v3, es solo del caso zeta: el caso 
 | Desvío máximo 0,0001 frente a la predicción tabulada, redondeada a 4 decimales | Apéndice A | `recalculo.py` (`predicha(json)` = valor tabulado redondeado) | recálculo; no es la precisión de los picos |
 | n = 20.000 y 19.488 por tramo | §4.6 (texto), Tabla 3 | cifras.json:11,70 | — |
 | log(t/2π) ≈ 9,4 a 12,1 (bloque A) | §4.7 | REVISION_5_sonnet.md:9; `recalculo.py` (9,39 a 12,15) | redondeado |
-| Primos hasta X = 1000 (v4) | §4.7 | PLAN_ANALISIS.md:107-113 | v4 rechazada |
+| Primos hasta X = 1000 (v4) | §4.7 | PLAN_ANALISIS.md:107-113 | v4 no fijada |
 | Red pequeña con muchos insumos sinusoidales (v4) | §4.7 | REVISION_5_sonnet.md:15; REVISION_4_codex.md:9 | parafraseado; sin la cifra «1 M» de la revisión |
 | Revisión 3: seis asuntos parciales, dos bloqueantes; «¿Se puede fijar? No todavía» | §4.4, Tabla 1 | REVISION_3_sol.md:3-17,19; corregidos en PLAN_ANALISIS.md:54-57,82-90 | sustituye a «two partial issues» |
 | Selección de los seis picos: orden de potencia, separación > 0,004 ciclos/cero | §4.6 | scripts/05_materiales.py:44-50 | — |
+| Búsqueda de cada pico de la Tabla 3 entre 20 casillas por debajo y 19 por encima de la casilla más cercana a la frecuencia predicha (plegada a [0, 1/2]) | §4.6, pie de la Tabla 3 | scripts/05_materiales.py:38-42 (`slice(j - 20, j + 20)`) | nueva en la v5 |
+| Índice 13.999.526: límite de la regla de Rosser en FLINT | §4.1 | flintzeros (documentación leída el 2026-12-18) | nueva en la v5; literatura |
+| Desviaciones del plan v3: mezcla logística sobre el logit (plan: truncada a [0,1]); número de ventanas no igualado entre procesos (plan: mismo número de ventanas) | §4.3, limitación 1 | PLAN_ANALISIS.md:46,48; scripts/modelo.py:24-32,54-67,98-107 | nueva en la v5; sin cifra (los conteos de ventanas de PILOTO.txt siguen excluidos) |
+| v3 fijada tras correcciones sin nueva revisión | §3.2, §4.4, Tabla 1, limitación 1 | REVISION_3_sol.md (última línea: «¿Se puede fijar? No todavía»); commit 1ac1aa1 añade a la vez REVISION_3 y el plan v3 fijado; ninguna revisión posterior de la v3 | nueva en la v5 |
+| Escala de la densidad del predictor v5 ajustada en entrenamiento | §4.7 | PLAN_ANALISIS.md:172-173 | sustituye a «without any learning» |
+| Dictámenes de la v4: Codex, revisión mayor (interpretación aritmética excede lo identificado; nulo CUE asimétrico; potencia sin demostrar); Sonnet, dos fallos graves (H4 casi tautológica; D4 no aísla) | Abstract, §1, §4.7, Tabla 1, limitación 12, lecciones, conclusión | REVISION_4_codex.md:1,5,9,22,26; REVISION_5_sonnet.md:3,7,14 | sustituye a «rechazada por ambos como tautológica» |
 | Desviación típica de la Tabla 2: ddof=1 de las medias por semilla de log-densidad de validación de cada configuración (no de G) | Tabla 2 | scripts/05_materiales.py:73-87 | — |
 | Cinco revisiones, dos familias (Codex gpt-6.3-astra, Claude Sonnet 5.5, Codex gpt-6.2-sol) | Tabla 1, §4.4, Use of AI tools | HALLAZGOS.md:76; REVISION_1…5; PLAN_ANALISIS.md:3 | un solo caso |
 | US$7,55 GPU; ~US$1 CPU; VM de 2 núcleos | §6 | HALLAZGOS.md:115-116 | sin suscripciones |
@@ -93,7 +99,8 @@ Verificadas el 2026-12-18 para la v1 (ver `paper/v1/ANCLAJES.md` §2); la v2 no 
 | romeraparedes2024 | FunSearch, Nature 625 | https://doi.org/10.1038/s41586-023-06924-6 (Crossref) | búsqueda de programas, §1-2 |
 | novikov2025 | AlphaEvolve | arXiv:2506.13131 | búsqueda de programas, §1-2, §7 |
 | openevolve | OpenEvolve: an open-source evolutionary coding agent (software) | https://pypi.org/project/openevolve/ (v0.4.1, Apache-2.0, autor codelion; el README de PyPI dice «open-source evolutionary coding agent», verificado el 2026-12-18) | extensión propuesta, §2, §7 |
-| flintzeros | FLINT documentation, Zeros of the Riemann zeta function (acb_dirichlet) | https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html (leída el 2026-12-18: aislamiento riguroso y conteo por el método de Turing) | certificación de los ceros, §4.1, disponibilidad de código |
+| flintzeros | FLINT documentation, Zeros of the Riemann zeta function (acb_dirichlet) | https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html (releída el 2026-12-18 para la v5: cada cero se aísla en un intervalo con un solo cambio de signo de Z(t); la rutina Riemann–Siegel usa la ley de Gram para n ≤ 126, la regla de Rosser para n ≤ 13.999.526 y el método de Turing por encima; nuestros índices van de 10^5 a ~2,1·10^6, así que aplica Rosser) | certificación de los ceros, §4.1 (atribución corregida en la v5), disponibilidad de código |
+| elazar2021 | Elazar, Ravfogel, Jacovi, Goldberg, Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals, TACL 9:160-175 | arXiv:2006.00995 (API de arXiv: título y cuatro autores; comentario «TACL journal»); https://doi.org/10.1162/tacl_a_00359 (Crossref: TACL, vol. 9, pp. 160-175, 2021) | sonda lineal = decodificabilidad; probar uso requiere intervenciones, §7 (nueva en la v5) |
 | cranmer2023 | PySR | arXiv:2305.01582 | extensión propuesta, §2, §7 |
 | nosek2018 | The preregistration revolution, PNAS 115 | https://doi.org/10.1073/pnas.1708274114 (Crossref) | pre-registro, §2 |
 | vanmiltenburg2021 | Preregistering NLP research, NAACL 2021 | https://doi.org/10.18653/v1/2021.naacl-main.51 (Crossref) | pre-registro en NLP, §2 (sin la frase sobre ensayos clínicos, quitada en la v4) |
@@ -116,18 +123,18 @@ preparation», sin cita ni cifras.
 
 | Script | Qué recalcula | Resultado | Diferencia con HALLAZGOS |
 |---|---|---|---|
-| `paper/v4/scripts/recalculo.py` | t y log(t/2π) del bloque A desde `logt_min/max` | t 74.921–1.183.767; log(t/2π) 9,386–12,146 | ninguna |
+| `paper/v5/scripts/recalculo.py` | t y log(t/2π) del bloque A desde `logt_min/max` | t 74.921–1.183.767; log(t/2π) 9,386–12,146 | ninguna |
 | ídem | N_eff = log(t/2π)/√(12·1,57315) | 2,16–2,80 | dentro de «≈2–5» |
 | ídem | log q / log(t/2π) frente a las frecuencias tabuladas y observadas | desvío máx. 0,0001 en ambos tramos | más fino que «≤ 0,001» |
 | ídem | q de la tabla entre los seis picos más fuertes de cada tramo | tramo 9,47: 2, 3, 5, 7, 11, 13; tramo 12,11: 3, 5, 7, 11, 13 y 0,234 = log 17/L | coincide con HALLAZGOS.md:57-61 corregido |
 | ídem | D = 2,1887 − 0,1561 y cociente con 0,001 | 2,0326 bits; 2.033× | coincide con «~2.000×» |
 | ídem | AR(64) zeta y CUE | 0,6154 y 0,1455 | coincide con HALLAZGOS.md:28 corregido |
 | ídem | rango del transformer zeta y CUE en la rejilla | 1,3964–2,1887; 0,1557–0,1561 | coincide con HALLAZGOS.md:43 corregido |
-| `paper/v4/scripts/figura_piloto.py` | Figura 1 desde `cifras.json` → `piloto_resumen` | etiquetas 0,6154 / 0,1455 / 2,1887 / 0,1561 | la figura de la v1 redondeaba a 2 decimales (0,15 / 0,16) |
+| `paper/v5/scripts/figura_piloto.py` | Figura 1 desde `cifras.json` → `piloto_resumen` | etiquetas 0,6154 / 0,1455 / 2,1887 / 0,1561 | la figura de la v1 redondeaba a 2 decimales (0,15 / 0,16) |
 
-| `paper/v4/scripts/parametros.py` | parámetros entrenables de `scripts/modelo.py` (contexto 64, ancho 128) | 276.632 (2 capas), 541.592 (4 capas); AR(64) 1.584 | «about one million» de la v3 era incorrecto |
+| `paper/v5/scripts/parametros.py` | parámetros entrenables de `scripts/modelo.py` (contexto 64, ancho 128) | 276.632 (2 capas), 541.592 (4 capas); AR(64) 1.584 | «about one million» de la v3 era incorrecto |
 
-Salida completa en `paper/v4/scripts/recalculo.txt` y `paper/v4/scripts/parametros.txt`. `figuras/espectro.pdf` es copia sin cambios de
+Salida completa en `paper/v5/scripts/recalculo.txt` y `paper/v5/scripts/parametros.txt`. `figuras/espectro.pdf` es copia sin cambios de
 `paper/materiales/figuras/espectro.pdf`.
 
 ## 4. Correcciones llevadas a HALLAZGOS (2026-12-18)
@@ -214,3 +221,31 @@ Nuevo `parametros.py`. Las figuras son copia sin cambios. Título, autor, correo
 
 Resumen: 1.901 caracteres (≤ 1.920); se quitó «that zeta beats CUE was expected», ya cubierto por la frase sobre el signo.
 PDF: 20 páginas (la v3 tenía 19).
+
+## 8. Cambios de la v4 a la v5 (revisión final independiente, fase 2)
+
+Fuente: `paper/revision_final/fase2_literatura.md` y `paper/revision_final/fase2_resto.md` (líneas de la v4). Sin
+cifras nuevas de datos: `recalculo.py`, `figura_piloto.py` y `parametros.py` se copiaron de la v4 (cambian ruta y
+docstring) y la salida de `recalculo.py` es idéntica. Figuras sin cambios. Título, autor, correo (por decisión del
+autor), URL y licencia no cambian. Nueva referencia: elazar2021. Única cifra nueva: 13.999.526 (documentación de
+FLINT) y la ventana de −20/+19 casillas (código).
+
+| # | Gravedad | Problema (línea v4) | Cambio en la v5 | Verificado en |
+|---|---|---|---|---|
+| 1 | Alta | 46, 109, 536-539, 596; ARXIV_METADATA:12: ambos revisores «rechazan por tautología» | Se diferencian: Codex pide revisión mayor (interpretación aritmética excede lo identificado; nulo asimétrico; potencia); Sonnet, H4 casi tautológica y D4 no aísla. Abstract, §1, §4.7, Tabla 1 (dos filas v4), limitación 12, lecciones, conclusión, ARXIV_METADATA | REVISION_4_codex.md, REVISION_5_sonnet.md |
+| 2 | Media | 108-109, 390-391, 688-689: «before the test partition was spent/opened» | «while the test partition remained unopened» | — |
+| 3 | Media | 226-230, 357-360: v3 fijada sin revisión nueva | Excepción explícita al protocolo (§3.2, §4.4, Tabla 1 «not re-reviewed», limitación 1) | REVISION_3_sol.md; commit 1ac1aa1 |
+| 4 | Media | 328-329: «removes» | «aims to reduce»; no elimina deriva de la dependencia | scripts/modelo.py:35-51 |
+| 5 | Media | 330-331, 342-343: desviaciones no declaradas | Párrafo nuevo en §4.3 (mezcla sobre logit frente a truncada; ventanas no igualadas) y limitación 1 | PLAN_ANALISIS.md:46,48; scripts/modelo.py |
+| 6 | Media | 495-497: búsqueda de picos | Pie de la Tabla 3 y §4.6: búsqueda entre −20 y +19 casillas alrededor de la predicha; los seis más fuertes, en cambio, a ciegas | scripts/05_materiales.py:38-42 |
+| 7 | Media | 546: «without any learning» | «without neural networks (only the scale … is fitted on training data)»; también §7 («non-learned» → «without neural networks») | PLAN_ANALISIS.md:172-173 |
+| 8 | Media | 378, 537-539, 611-614: fórmula explícita | Expectativa cualitativa, no garantía de ganancia residual (Tabla 1, §4.7, lecciones) | bogomolny2013 |
+| 9 | Media | 264-265: IAAFT con ventaja ≈ 0 | Comparar la ventaja observada con su distribución en múltiples sustitutos (lo que pedía la v3 se cita como tal) | schreiber1996 |
+| 10 | Media | 449-450, 526, 588-589: marginal verdadera / información disponible | Ganancia frente a la referencia ajustada; no se cuantifica la información disponible (§4.5, §4.6, limitaciones 3 y 9) | gneiting2007 |
+| 11 | Baja | 287-289: Turing | Regla de Rosser para estos índices; Turing más allá de 13.999.526 | flintzeros (releída) |
+| 12 | Baja | 657-659: sonda lineal | Decodificabilidad, no uso; intervenciones (elazar2021) o filtrado | arXiv 2006.00995; Crossref 10.1162/tacl_a_00359 |
+| 13 | Baja | 388-389: «a the two one-sided tests» | «the two one-sided tests» | — |
+| 14 | Baja | 23: correo | Se conserva por decisión del autor | — |
+
+Resumen: 1.910 caracteres (≤ 1.920); se quitaron «probes are left as an extension» (lo dice §7) y «themselves».
+PDF: 21 páginas (la v4 tenía 20). Compilado con TeX Live (pdflatex + bibtex) sin errores ni «??».

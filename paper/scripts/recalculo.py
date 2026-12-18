@@ -1,6 +1,6 @@
 """Recálculos derivados de paper/materiales/cifras.json (no toca datos ni la partición de prueba).
-Versión 4: mismos cálculos que la v3 (y la v2); solo el caso zeta.
-Uso: python3 recalculo.py  (desde paper/v4/scripts/)."""
+Versión 5: mismos cálculos que la v4, la v3 y la v2; solo el caso zeta.
+Uso: python3 recalculo.py  (desde paper/v5/scripts/)."""
 import json
 import math
 from pathlib import Path

@@ -1,6 +1,6 @@
-"""Figura del piloto (validación) para la v4 del paper, con etiquetas a 4 decimales tal como en cifras.json
+"""Figura del piloto (validación) para la v5 del paper (copiado de la v4), con etiquetas a 4 decimales tal como en cifras.json
 (la figura de la v1 redondeaba AR(64) en CUE a 0,15; el valor es 0,1455). No toca datos ni la partición de prueba.
-Uso: python3 figura_piloto.py  (desde paper/v4/scripts/)."""
+Uso: python3 figura_piloto.py  (desde paper/v5/scripts/)."""
 import json
 from pathlib import Path
 

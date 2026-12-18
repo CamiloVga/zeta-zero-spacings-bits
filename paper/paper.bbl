@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{31}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -84,6 +84,13 @@ Alex Davies, Petar Veli{\v{c}}kovi{\'c}, Lars Buesing, Sam Blackwell, Daniel
 \newblock Advancing mathematics by guiding human intuition with {AI}.
 \newblock \emph{Nature}, 600\penalty0 (7887):\penalty0 70--74, 2021.
 \newblock \doi{10.1038/s41586-021-04086-x}.
+
+\bibitem[Elazar et~al.(2021)Elazar, Ravfogel, Jacovi, and Goldberg]{elazar2021}
+Yanai Elazar, Shauli Ravfogel, Alon Jacovi, and Yoav Goldberg.
+\newblock Amnesic probing: Behavioral explanation with amnesic counterfactuals.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  9:\penalty0 160--175, 2021.
+\newblock \doi{10.1162/tacl_a_00359}.
 
 \bibitem[Forrester and Mays(2015)]{forrester2015}
 Peter~J. Forrester and Anthony Mays.

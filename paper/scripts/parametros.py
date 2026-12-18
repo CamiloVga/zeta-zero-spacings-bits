@@ -1,6 +1,6 @@
 """Cuenta los parámetros entrenables del transformer de scripts/modelo.py (contexto 64, ancho 128) con 2 y 4 capas.
-Ancla de «276,632 y 541,592 parámetros» en la v4 del paper (sustituye a «about one million» de la v3).
-Requiere torch. Uso: python3 parametros.py  (desde paper/v4/scripts/)."""
+Ancla de «276,632 y 541,592 parámetros» en la v5 del paper (copiado de la v4) (sustituye a «about one million» de la v3).
+Requiere torch. Uso: python3 parametros.py  (desde paper/v5/scripts/)."""
 import sys
 from pathlib import Path
 
