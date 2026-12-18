@@ -1,0 +1,3 @@
+transformer, 2 capas: 276,632 parámetros
+transformer, 4 capas: 541,592 parámetros
+lineal AR(64): 1,584 parámetros

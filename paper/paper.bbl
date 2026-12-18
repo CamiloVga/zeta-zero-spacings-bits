@@ -1,4 +1,4 @@
-\begin{thebibliography}{29}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -129,7 +129,7 @@ Weixin Liang, Yuhui Zhang, Hancheng Cao, Binglu Wang, Daisy~Yi Ding, Xinyu
   McFarland, and James Zou.
 \newblock Can large language models provide useful feedback on research papers?
   {A} large-scale empirical analysis.
-\newblock \emph{NEJM AI}, 1\penalty0 (8), 2024.
+\newblock \emph{NEJM AI}, 1\penalty0 (8):\penalty0 AIoa2400196, 2024.
 \newblock \doi{10.1056/AIoa2400196}.
 
 \bibitem[Mezzadri(2007)]{mezzadri2007}
@@ -212,10 +212,17 @@ O.~Shanker.
 
 \bibitem[Sharma(2025)]{openevolve}
 Asankhaya Sharma.
-\newblock {OpenEvolve}: an open-source implementation of {AlphaEvolve}.
+\newblock {OpenEvolve}: an open-source evolutionary coding agent.
 \newblock Software, Apache-2.0 licence,
   \url{https://pypi.org/project/openevolve/}, 2025.
 \newblock Version 0.4.1 checked on 18 December 2026.
+
+\bibitem[{The FLINT team}(2026)]{flintzeros}
+{The FLINT team}.
+\newblock Zeros of the {Riemann} zeta function.
+\newblock FLINT documentation, module \texttt{acb\_dirichlet},
+  \url{https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html}, 2026.
+\newblock Checked on 18 December 2026.
 
 \bibitem[van Miltenburg et~al.(2021)van Miltenburg, van~der Lee, and
   Krahmer]{vanmiltenburg2021}
