@@ -1,0 +1,5 @@
+zeta {'G': np.float32(2.188659), 'ee_boot': np.float64(0.00996), 'de_semillas': np.float32(0.025302103), 'n': 378240, 'G_lineal': np.float32(0.6153881), 'conf': '0.001|4'}
+cue {'G': np.float32(0.15606502), 'ee_boot': np.float64(0.0007), 'de_semillas': np.float32(6.409482e-05), 'n': 393750, 'G_lineal': np.float32(0.14547102), 'conf': '0.001|2'}
+con 2 semillas: EE(D) 0.02049 · potencia para D=0,001 3% · efecto mínimo detectable (80 %) 0.0574 bits
+con 5 semillas: EE(D) 0.01509 · potencia para D=0,001 3% · efecto mínimo detectable (80 %) 0.0423 bits
+D observado en validación (no es resultado: solo para escalar): 2.0326

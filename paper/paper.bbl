@@ -1,0 +1,236 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Berry and Keating(1999)]{berrykeating1999}
+M.~V. Berry and J.~P. Keating.
+\newblock The {R}iemann zeros and eigenvalue asymptotics.
+\newblock \emph{SIAM Review}, 41\penalty0 (2):\penalty0 236--266, 1999.
+\newblock \doi{10.1137/S0036144598347497}.
+
+\bibitem[Berry(1985)]{berry1985}
+Michael~V. Berry.
+\newblock Semiclassical theory of spectral rigidity.
+\newblock \emph{Proceedings of the Royal Society of London. A. Mathematical and
+  Physical Sciences}, 400\penalty0 (1819):\penalty0 229--251, 1985.
+\newblock \doi{10.1098/rspa.1985.0078}.
+
+\bibitem[Bogomolny and Keating(2013)]{bogomolny2013}
+E.~Bogomolny and J.~P. Keating.
+\newblock A method for calculating spectral statistics based on random-matrix
+  universality with an application to the three-point correlations of the
+  {R}iemann zeros.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  46\penalty0 (30):\penalty0 305203, 2013.
+\newblock \doi{10.1088/1751-8113/46/30/305203}.
+
+\bibitem[Bogomolny et~al.(2006)Bogomolny, Bohigas, Leboeuf, and
+  Monastra]{bogomolny2006}
+E.~Bogomolny, O.~Bohigas, P.~Leboeuf, and A.~G. Monastra.
+\newblock On the spacing distribution of the {R}iemann zeros: corrections to
+  the asymptotic result.
+\newblock \emph{Journal of Physics A: Mathematical and General}, 39\penalty0
+  (34):\penalty0 10743--10754, 2006.
+\newblock \doi{10.1088/0305-4470/39/34/010}.
+
+\bibitem[Bogomolny and Keating(1996)]{bogomolny1996}
+E.~B. Bogomolny and J.~P. Keating.
+\newblock Gutzwiller's trace formula and spectral statistics: beyond the
+  diagonal approximation.
+\newblock \emph{Physical Review Letters}, 77\penalty0 (8):\penalty0 1472--1475,
+  1996.
+\newblock \doi{10.1103/PhysRevLett.77.1472}.
+
+\bibitem[Bornemann et~al.(2017)Bornemann, Forrester, and Mays]{bornemann2017}
+Folkmar Bornemann, Peter~J. Forrester, and Anthony Mays.
+\newblock Finite size effects for spacing distributions in random matrix
+  theory: circular ensembles and {R}iemann zeros.
+\newblock \emph{Studies in Applied Mathematics}, 138\penalty0 (4):\penalty0
+  401--437, 2017.
+\newblock \doi{10.1111/sapm.12160}.
+
+\bibitem[Checco et~al.(2021)Checco, Bracciale, Loreti, Pinfield, and
+  Bianchi]{checco2021}
+Alessandro Checco, Lorenzo Bracciale, Pierpaolo Loreti, Stephen Pinfield, and
+  Giuseppe Bianchi.
+\newblock {AI}-assisted peer review.
+\newblock \emph{Humanities and Social Sciences Communications}, 8\penalty0
+  (1):\penalty0 25, 2021.
+\newblock \doi{10.1057/s41599-020-00703-8}.
+
+\bibitem[Chen et~al.(2021)Chen, Guo, Yang, and Yang]{chen2021}
+Guohai Chen, Guiqiang Guo, Kaisheng Yang, and Dixiong Yang.
+\newblock Multi-step prediction of zero series and gap series of {R}iemann zeta
+  function.
+\newblock \emph{Results in Physics}, 27:\penalty0 104449, 2021.
+\newblock \doi{10.1016/j.rinp.2021.104449}.
+
+\bibitem[Cranmer(2023)]{cranmer2023}
+Miles Cranmer.
+\newblock Interpretable machine learning for science with {PySR} and
+  {SymbolicRegression.jl}.
+\newblock arXiv:2305.01582, 2023.
+
+\bibitem[Davies et~al.(2021)Davies, Veli{\v{c}}kovi{\'c}, Buesing, Blackwell,
+  Zheng, Toma{\v{s}}ev, Tanburn, Battaglia, Blundell, Juh{\'a}sz, Lackenby,
+  Williamson, Hassabis, and Kohli]{davies2021}
+Alex Davies, Petar Veli{\v{c}}kovi{\'c}, Lars Buesing, Sam Blackwell, Daniel
+  Zheng, Nenad Toma{\v{s}}ev, Richard Tanburn, Peter Battaglia, Charles
+  Blundell, Andr{\'a}s Juh{\'a}sz, Marc Lackenby, Geordie Williamson, Demis
+  Hassabis, and Pushmeet Kohli.
+\newblock Advancing mathematics by guiding human intuition with {AI}.
+\newblock \emph{Nature}, 600\penalty0 (7887):\penalty0 70--74, 2021.
+\newblock \doi{10.1038/s41586-021-04086-x}.
+
+\bibitem[Forrester and Mays(2015)]{forrester2015}
+Peter~J. Forrester and Anthony Mays.
+\newblock Finite-size corrections in random matrix theory and {O}dlyzko's
+  dataset for the {R}iemann zeros.
+\newblock \emph{Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 471\penalty0 (2182):\penalty0 20150436, 2015.
+\newblock \doi{10.1098/rspa.2015.0436}.
+
+\bibitem[Gneiting and Raftery(2007)]{gneiting2007}
+Tilmann Gneiting and Adrian~E. Raftery.
+\newblock Strictly proper scoring rules, prediction, and estimation.
+\newblock \emph{Journal of the American Statistical Association}, 102\penalty0
+  (477):\penalty0 359--378, 2007.
+\newblock \doi{10.1198/016214506000001437}.
+
+\bibitem[He et~al.(2025)He, Lee, Oliver, and Pozdnyakov]{he2025}
+Yang-Hui He, Kyu-Hwan Lee, Thomas Oliver, and Alexey Pozdnyakov.
+\newblock Murmurations of elliptic curves.
+\newblock \emph{Experimental Mathematics}, 34\penalty0 (3):\penalty0 528--540,
+  2025.
+\newblock \doi{10.1080/10586458.2024.2382361}.
+
+\bibitem[Johansson(2017)]{johansson2017}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic.
+\newblock \emph{IEEE Transactions on Computers}, 66\penalty0 (8):\penalty0
+  1281--1292, 2017.
+\newblock \doi{10.1109/TC.2017.2690633}.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023}
+Sayash Kapoor and Arvind Narayanan.
+\newblock Leakage and the reproducibility crisis in machine-learning-based
+  science.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Liang et~al.(2024)Liang, Zhang, Cao, Wang, Ding, Yang, Vodrahalli, He,
+  Smith, Yin, McFarland, and Zou]{liang2024}
+Weixin Liang, Yuhui Zhang, Hancheng Cao, Binglu Wang, Daisy~Yi Ding, Xinyu
+  Yang, Kailas Vodrahalli, Siyu He, Daniel~Scott Smith, Yian Yin, Daniel~A.
+  McFarland, and James Zou.
+\newblock Can large language models provide useful feedback on research papers?
+  {A} large-scale empirical analysis.
+\newblock \emph{NEJM AI}, 1\penalty0 (8), 2024.
+\newblock \doi{10.1056/AIoa2400196}.
+
+\bibitem[Mezzadri(2007)]{mezzadri2007}
+Francesco Mezzadri.
+\newblock How to generate random matrices from the classical compact groups.
+\newblock \emph{Notices of the American Mathematical Society}, 54:\penalty0
+  592--604, 2007.
+
+\bibitem[Montgomery(1973)]{montgomery1973}
+Hugh~L. Montgomery.
+\newblock The pair correlation of zeros of the zeta function.
+\newblock In \emph{Analytic Number Theory}, volume~24 of \emph{Proceedings of
+  Symposia in Pure Mathematics}, pages 181--193, Providence, RI, 1973. American
+  Mathematical Society.
+\newblock MR 0337821.
+
+\bibitem[Morris et~al.(2019)Morris, White, and Crowther]{morris2019}
+Tim~P. Morris, Ian~R. White, and Michael~J. Crowther.
+\newblock Using simulation studies to evaluate statistical methods.
+\newblock \emph{Statistics in Medicine}, 38\penalty0 (11):\penalty0 2074--2102,
+  2019.
+\newblock \doi{10.1002/sim.8086}.
+
+\bibitem[Nosek et~al.(2018)Nosek, Ebersole, DeHaven, and Mellor]{nosek2018}
+Brian~A. Nosek, Charles~R. Ebersole, Alexander~C. DeHaven, and David~T. Mellor.
+\newblock The preregistration revolution.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 115\penalty0
+  (11):\penalty0 2600--2606, 2018.
+\newblock \doi{10.1073/pnas.1708274114}.
+
+\bibitem[Novikov et~al.(2025)Novikov, V{\~u}, Eisenberger, Dupont, Huang,
+  Wagner, Shirobokov, Kozlovskii, Ruiz, Mehrabian, Kumar, See, Chaudhuri,
+  Holland, Davies, Nowozin, Kohli, and Balog]{novikov2025}
+Alexander Novikov, Ng{\^a}n V{\~u}, Marvin Eisenberger, Emilien Dupont, Po-Sen
+  Huang, Adam~Zsolt Wagner, Sergey Shirobokov, Borislav Kozlovskii, Francisco
+  J.~R. Ruiz, Abbas Mehrabian, M.~Pawan Kumar, Abigail See, Swarat Chaudhuri,
+  George Holland, Alex Davies, Sebastian Nowozin, Pushmeet Kohli, and Matej
+  Balog.
+\newblock {AlphaEvolve}: a coding agent for scientific and algorithmic
+  discovery.
+\newblock arXiv:2506.13131, 2025.
+
+\bibitem[Odlyzko(1987)]{odlyzko1987}
+Andrew~M. Odlyzko.
+\newblock On the distribution of spacings between zeros of the zeta function.
+\newblock \emph{Mathematics of Computation}, 48\penalty0 (177):\penalty0
+  273--308, 1987.
+\newblock \doi{10.1090/S0025-5718-1987-0866115-0}.
+
+\bibitem[Odlyzko(2001)]{odlyzko2001}
+Andrew~M. Odlyzko.
+\newblock The $10^{22}$-nd zero of the {R}iemann zeta function.
+\newblock In \emph{Dynamical, Spectral, and Arithmetic Zeta Functions}, volume
+  290 of \emph{Contemporary Mathematics}, pages 139--144. American Mathematical
+  Society, 2001.
+\newblock \doi{10.1090/conm/290/04578}.
+
+\bibitem[Romera-Paredes et~al.(2024)Romera-Paredes, Barekatain, Novikov, Balog,
+  Kumar, Dupont, Ruiz, Ellenberg, Wang, Fawzi, Kohli, and
+  Fawzi]{romeraparedes2024}
+Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Matej
+  Balog, M.~Pawan Kumar, Emilien Dupont, Francisco J.~R. Ruiz, Jordan~S.
+  Ellenberg, Pengming Wang, Omar Fawzi, Pushmeet Kohli, and Alhussein Fawzi.
+\newblock Mathematical discoveries from program search with large language
+  models.
+\newblock \emph{Nature}, 625\penalty0 (7995):\penalty0 468--475, 2024.
+\newblock \doi{10.1038/s41586-023-06924-6}.
+
+\bibitem[Schreiber and Schmitz(1996)]{schreiber1996}
+Thomas Schreiber and Andreas Schmitz.
+\newblock Improved surrogate data for nonlinearity tests.
+\newblock \emph{Physical Review Letters}, 77\penalty0 (4):\penalty0 635--638,
+  1996.
+\newblock \doi{10.1103/PhysRevLett.77.635}.
+
+\bibitem[Shanker(2024)]{shanker2024}
+O.~Shanker.
+\newblock Generative {AI} predicts the {R}iemann zeta zero distribution.
+\newblock TechRxiv preprint, version 3, 2024.
+
+\bibitem[Sharma(2025)]{openevolve}
+Asankhaya Sharma.
+\newblock {OpenEvolve}: an open-source implementation of {AlphaEvolve}.
+\newblock Software, Apache-2.0 licence,
+  \url{https://pypi.org/project/openevolve/}, 2025.
+\newblock Version 0.4.1 checked on 18 December 2026.
+
+\bibitem[van Miltenburg et~al.(2021)van Miltenburg, van~der Lee, and
+  Krahmer]{vanmiltenburg2021}
+Emiel van Miltenburg, Chris van~der Lee, and Emiel Krahmer.
+\newblock Preregistering {NLP} research.
+\newblock In \emph{Proceedings of the 2021 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 613--623, 2021.
+\newblock \doi{10.18653/v1/2021.naacl-main.51}.
+
+\bibitem[Vartziotis et~al.(2023)Vartziotis, Dasoulas, and
+  Pausinger]{vartziotis2023}
+Dimitris Vartziotis, George Dasoulas, and Florian Pausinger.
+\newblock {Learn2Extend}: extending sequences by retaining their statistical
+  properties with mixture models.
+\newblock arXiv:2312.01507, 2023.
+
+\end{thebibliography}

@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage[colorinlistoftodos,textsize=footnotesize]{todonotes}
+\onehalfspacing
+\setlength{\marginparwidth}{2cm}
+
+\newcommand{\bitsps}{bits per spacing}
+
+\title{Measuring in bits what transformers learn from Riemann zeta zero spacings beyond random matrix theory}
+
+\author{Juan Camilo Vega Barbosa\thanks{Independent researcher.}}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+That the spacings between consecutive zeros of the Riemann zeta function carry the frequencies of the primes is not
+a discovery: it follows from the explicit formula, and Odlyzko (1987) saw the corresponding lines in the spectrum of
+normalized spacings. Our contribution is a protocol for \emph{measuring} how much a model extracts, in bits
+and out of sample, against an explicit null process and against what known theory predicts. The protocol
+fixes the analysis in a pre-registration whose versions are reviewed by language models from two different families,
+each review written before its results; runs a pilot on the validation split only;
+explains any effect with known theory before interpreting it; and specifies synthetic nulls and controls with known
+answers (independent CUE against CUE, a positive control with injected dependence, a ``primes only'' surrogate) that
+must pass before the test partition is opened. On 2 million zeros certified with Arb, the previous 64
+unfolded spacings give a small transformer a validation gain of 2.19 bits per spacing, against 0.156 bits per spacing
+for Haar unitary (CUE) matrices of size 2048. Separately, a periodogram of the training data themselves
+(no model) shows peaks at the frequencies of the primes 2 to 13 and of prime powers, as the explicit formula
+predicts. We did not test which of these frequencies the transformer uses; probes are left as an
+extension. The pilot's answer was predicted in advance by theory; a follow-up amendment was rejected by both reviewing
+models as tautological. Scope: all results use
+training or validation data and the test partition was never opened; that zeta beats CUE was expected; heights
+are low ($t$ from about 70,000 to 1.2 million); only two seeds were run; the synthetic controls were
+not yet run; and nothing is claimed about the Riemann hypothesis.
+\end{abstract}
+
+\noindent\textbf{Keywords:} \sloppy Riemann zeta zeros; random matrix theory; circular unitary ensemble; explicit
+formula; predictive information; pre-registration; synthetic nulls; machine learning for mathematics.
+
+\noindent\textbf{MSC 2020:} 11M26; 15B52; 62M20; 68T07.
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+That the spacings of Riemann zeta zeros carry information beyond random matrix theory has been known for decades. The nontrivial zeros of the Riemann zeta
+function are tied to the primes by the explicit formula, and as a result the sequence of spacings between consecutive
+zeros oscillates at frequencies set by the logarithms of primes and prime powers. \citet{odlyzko1987} plotted these
+oscillations as sharp lines in the spectrum of normalized spacings, and the semiclassical theory of
+\citet{berry1985}, \citet{bogomolny1996} and \citet{berrykeating1999} explains how the primes shape the
+correlations of the zeros. Two things must be kept apart in what follows. (a) A small transformer obtains a large
+predictive gain, in bits, from the history of the spacings. (b) A periodogram of the data, computed without any
+model, shows peaks at $\log p/\log(t/2\pi)$, as theory predicts. We have not shown that the transformer uses these
+frequencies: probes of its internal state were proposed but not run (Section~\ref{sec:extensions}). According to
+theory, the information that the model exploits is, in the data, associated with the primes; we do not report a
+demonstrated mechanism inside the model. Neither (a) nor (b) is a finding
+about the zeros, and we make no claim of new structure.
+
+What we contribute is a way of measuring it. Machine-learning models are increasingly used to look for patterns in
+mathematical data \citep{davies2021,he2025,romeraparedes2024,novikov2025}, and a recurring difficulty is that the statement ``the model learned structure'' has no fixed reference point. A model that predicts well may be
+exploiting a property that any process of the same broad class would share, a drift in the data, a leak between
+training and evaluation sets \citep{kapoor2023}, or a mechanism that existing theory already describes. Unless the
+gain is measured against an explicit null process and then compared with what theory predicts, the same result can
+be presented as a discovery or as a routine consequence of known facts. Zeta zeros are a convenient test case
+precisely because the answer is largely known: a protocol that cannot tell ``the model found the primes'' from ``the
+model found something beyond the primes'' here is unlikely to do better where theory is weaker.
+
+The protocol has five elements:
+\begin{enumerate}
+  \item \emph{A predictive gain in bits against an explicit null process.} The quantity of interest is the
+  out-of-sample reduction in cross-entropy, in bits per observation, that a model obtains from the history of a
+  sequence. It is measured both on the data and on a null process with known statistics, with an untouched test
+  partition held back until the plan is fixed.
+  \item \emph{An iterated pre-registration with cross-review by language models of two families.} Each version of
+  the analysis plan is reviewed before the results of that version are computed (a later version may be written,
+  and reviewed, after the pilot of an earlier one); reviews and amendments are kept in the repository.
+  \item \emph{A pilot on the validation split only,} used to calibrate the design (variances, power, thresholds)
+  and never to draw conclusions.
+  \item \emph{A diagnosis with known theory} that explains an observed effect before anything is claimed about it.
+  \item \emph{Synthetic nulls and controls with known answers,} chosen adversarially (processes that share the
+  features that could produce a spurious effect but lack the effect itself, and processes with an effect of known
+  size), which the pipeline must pass before the test partition is opened.
+\end{enumerate}
+
+We asked how many bits the history of previous spacings contributes to predicting the next one, for zeta zeros and
+for the circular unitary ensemble (CUE), whose local statistics the zeros are believed to follow at large height
+\citep{montgomery1973,odlyzko1987}. At finite height they do not follow them exactly, and the resulting deviations
+are well studied \citep{bogomolny2006,forrester2015,bornemann2017}. The answer on the validation split was large and
+lopsided: 2.19 \bitsps{} for zeta against 0.156 for CUE. A periodogram of the spacings themselves shows the spectral
+lines that the explicit formula predicts, and the pilot's main lesson was that the pre-registered question had an answer predicted
+in advance by theory. The case shows how the protocol surfaced that situation before the test partition was
+spent, and how the reviewers rejected the follow-up question for the same reason. The fifth
+element was specified in the plan for this case but was not run before the project was paused; we describe it as
+part of the proposed protocol and say what was and was not done.
+
+The contribution is therefore methodological and modest. Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:protocol} states the protocol. Section~\ref{sec:zeta} presents the zeta case.
+Section~\ref{sec:scope} lists the scope and limitations, Section~\ref{sec:lessons} the lessons, and
+Section~\ref{sec:extensions} possible extensions.
+
+%======================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Zeta zeros and random matrices.}
+\citet{montgomery1973} derived, under the Riemann hypothesis, a partial result on the pair correlation of zeta zeros
+and conjectured the form that coincides with the pair correlation of eigenvalues of the Gaussian unitary ensemble.
+\citet{odlyzko1987} tested this and related predictions numerically on zeros near the $10^{12}$-th zero and found
+good agreement that improved with height; he also reported phenomena that were explained by relating them to the
+primes, including sharp lines in the spectrum of normalized spacings at frequencies associated with primes and prime
+powers (his Figures~13 and~14). Later computations reached zeros near the $10^{22}$-nd zero, counted by index
+\citep{odlyzko2001}. \citet{berry1985} gave the semiclassical theory of spectral rigidity in which periodic orbits,
+for zeta the primes, control long-range correlations, and \citet{bogomolny1996} showed how the Hardy--Littlewood
+correlations between primes reproduce random-matrix correlations beyond the diagonal approximation.
+\citet{berrykeating1999} review the analogy between zeta zeros and quantum chaotic spectra, and
+\citet{bogomolny2013} combine random-matrix universality with small-prime information to compute higher
+correlations. This body of work is the reason this paper makes no claim of discovery.
+
+\paragraph{Finite-height corrections.}
+\citet{bogomolny2006} showed that the nearest-neighbour spacing distribution of zeros at height $t$ is well
+approximated by that of CUE matrices of an effective size $N_{\mathrm{eff}} = \log(t/2\pi)/\sqrt{12\Lambda}$ with
+$\Lambda \approx 1.573$. \citet{forrester2015} and \citet{bornemann2017} derived the leading finite-size corrections
+for circular ensembles and compared them with Odlyzko's data. These results matter here because they imply that a
+large CUE matrix is an \emph{asymptotic} reference for zeros at low height, not a matched null.
+
+\paragraph{Machine learning on zeta zeros and in number theory.}
+Several works train neural networks on zeta zeros. \citet{vartziotis2023} propose an autoregressive mixture model
+for extending point sequences while preserving their gap distribution and pair correlation, with zeta zeros as a
+case study. \citet{chen2021} predict zero and gap series several steps ahead. \citet{shanker2024} reports a
+transformer predicting counts of zeros on consecutive Gram intervals. Beyond zeta, \citet{davies2021} used learned
+models to guide conjectures in knot theory and representation theory, and \citet{he2025} found ``murmurations'' in
+averages of elliptic-curve coefficients through data-driven exploration. None of these, as far as we found, reports
+an out-of-sample predictive gain in bits against an explicit random-matrix null, nor compares it with the gain the
+explicit formula would explain. We do not claim that this comparison is the right one for every purpose; we use it
+because it makes the null and the known theory explicit.
+
+\paragraph{Program search and symbolic regression.}
+FunSearch \citep{romeraparedes2024} and AlphaEvolve \citep{novikov2025} evolve programs with language models against
+an automatic evaluator; OpenEvolve \citep{openevolve} is an open-source implementation of the latter approach. PySR
+\citep{cranmer2023} searches for closed-form expressions. We mention them only because one of our proposed extensions
+(Section~\ref{sec:extensions}) would use them to read what a predictor has learned; no such experiment was run.
+
+\paragraph{Pre-registration, leakage, simulation and surrogates.}
+Pre-registration separates confirmatory from exploratory analyses by fixing the plan before outcomes are seen
+\citep{nosek2018}; \citet{vanmiltenburg2021} discuss its adaptation to NLP research, where ``data'' and ``analysis''
+are less separable than in clinical trials. \citet{kapoor2023} catalogue leakage between training and evaluation as
+a widespread source of over-optimistic results in machine-learning-based science. Simulation studies are the standard
+way to check the bias, coverage and power of an estimator under known data-generating mechanisms
+\citep{morris2019}; the controls in our fifth element are simulation studies in which the generating mechanisms are
+chosen to mimic the confounders that could produce a spurious gain. Surrogate-data tests, in particular iterated
+amplitude-adjusted Fourier transform (IAAFT) surrogates that preserve marginal distribution and autocorrelation, are a
+classical tool to separate linear from nonlinear structure in time series \citep{schreiber1996}. Using log loss as
+the metric follows from its status as a strictly proper scoring rule \citep{gneiting2007}.
+
+\paragraph{AI-assisted review.}
+\citet{checco2021} discuss the use of AI tools to support peer review, and \citet{liang2024} compare feedback produced
+by a large language model on research papers with that of human reviewers. Our use is narrower: language models of
+two families reviewed successive versions of an analysis plan, each before the results of the version it
+reviewed were computed (the review of version~4 came after the pilot of version~3). We report this as one case,
+not as an evaluation.
+
+%======================================================================
+\section{The protocol}
+\label{sec:protocol}
+
+\subsection{Predictive gain in bits against an explicit null}
+
+Let $(s_n)$ be a sequence and let $h_n = (s_{n-k},\ldots,s_{n-1})$ be its history of length $k$. For a class of
+conditional density models $q$, the \emph{history gain} on a process $X$ is
+\begin{equation}
+  G_X = H_X(\text{reference without history}) - H_X(\text{model with history}),
+  \label{eq:gain}
+\end{equation}
+where $H_X$ denotes the average cross-entropy, in bits, of the next observation under the fitted model, evaluated on
+data of process $X$ not used for fitting. The reference without history is the same model architecture with the
+history masked, but with any covariate that describes non-stationarity (here, height) still available, so that drift
+in the marginal distribution is not counted as information in the history. Because log loss is strictly proper
+\citep{gneiting2007}, each cross-entropy evaluated on unseen data is, in expectation, an upper bound on the
+corresponding conditional entropy: that of the next observation given its history (and height) for the model with
+history, and given height alone for the reference. The difference $G_X$ of two such upper bounds is \emph{not} in
+general a bound on the conditional mutual information between the next observation and its history. It would be a
+lower bound only under an additional assumption on the reference, namely that its cross-entropy equals the
+conditional entropy given height (a reference without history that is exactly calibrated). We make no such
+assumption and treat $G_X$ as an operational quantity: the out-of-sample gain that this model class, with this
+training budget, obtains from the history.
+
+The comparison of interest is not $G_X$ alone but its difference from the same quantity on an explicit null process
+$Y$ that shares the broad features of $X$:
+\begin{equation}
+  D = G_X - G_Y .
+  \label{eq:D}
+\end{equation}
+Each gain is estimated with its own held-out data. $D$ is a difference of two independent estimates; it is not a
+paired comparison. The null process must be specified in advance, with its own limitations stated (in our case,
+that CUE of fixed size is an asymptotic reference).
+
+Two simple rules follow. First, both terms of $D$ are measured with the same architecture, grid of hyperparameters
+and training budget, with hyperparameters selected by validation within each process. Second, the quantity is
+reported in bits per observation and is not translated into statements about point predictions, which depend on
+additional choices.
+
+\subsection{Iterated pre-registration with cross-family model review}
+
+The analysis plan (questions, hypotheses, estimands, partitions, controls, inference, decision rules and known
+limits) is written before any outcome is computed. Each version is reviewed by a language model, and successive
+versions alternate between two families of models, so that the reviews are not all produced by the same model with
+the same blind spots. Reviews are asked to classify problems by severity and to state whether the plan can be fixed.
+The plan is fixed only when a review finds no critical issue, and every later change is written as a dated amendment
+with its motivation. All versions, reviews and amendments are kept in the repository; the git history records the
+order of events.
+
+\subsection{Pilot on validation only}
+
+Before the test partition is opened, the full pipeline is run on training and validation data. The pilot estimates
+quantities that the plan needs but cannot know in advance: variances across seeds and blocks, the size of the effect
+relative to the planned threshold, and the convergence of the models. Its outputs are used only to adjust the design
+and are labelled as validation results wherever they appear.
+
+\subsection{Diagnosis with known theory}
+
+When the pilot shows an effect, the next step is to ask whether existing theory predicts it, and to check that
+prediction with a diagnostic that does not depend on the learned model (in our case, a periodogram). If theory
+accounts for the effect, the original question is reclassified as a consistency check and a new question is
+registered before the test partition is used.
+
+\subsection{Synthetic nulls and controls with known answers}
+\label{sec:controls}
+
+The pipeline (data preparation, model, estimator and inference) is run, before the test partition is opened, on
+processes whose answer is known by construction. Two kinds are needed. \emph{Adversarial nulls} share with the data
+the features that could produce a spurious effect (drift, autocorrelation, finite-size effects, a known mechanism) but
+lack the effect being claimed; they test whether the estimator is biased. \emph{Positive controls} contain an effect of
+known size; they test whether the procedure is sensitive enough that a null result means something. The plan states
+in advance what each control must return; if a null control rejects or a positive control is not recovered, the main
+estimate is not interpreted.
+
+In the zeta case, version~3 of the plan specified four null controls and one positive control
+(Section~\ref{sec:prereg}), each aimed at a specific way in which $D$ could be positive for the wrong reason: an
+independent CUE series against CUE ($D \approx 0$; tests the estimator and the inference when the two processes are
+identical); zeta permuted within segments of 10{,}000 spacings ($G \approx 0$; tests whether the quantile transform
+and the height input remove drift); a single CUE chain with drift, built from matrices of increasing size ordered as one
+series with their equivalent height as input ($D \approx 0$ against stationary CUE; adversarial for the height-drift
+confounder identified by the second review); IAAFT surrogates of zeta ($G$ of the transformer over the linear model
+$\approx 0$; adversarial for any claim of nonlinear structure); and CUE with injected autoregressive dependence
+calibrated to 0.001, 0.003 and 0.01 bits (positive). The draft of version~5 adds a ``primes only'' surrogate, proposed
+by the second review of version~4: CUE points mapped to heights through a truncated explicit formula, so that all the
+arithmetic up to a cutoff is known by construction and everything else is CUE. It is adversarial for the claim that
+history gain left over after an explicit-formula predictor is structure beyond the primes, because an estimator that
+uses the formula inefficiently would show a residual there too.
+
+None of these controls has been run. The second independent series of 1{,}250 CUE matrices was generated, but the
+project was paused after the pilot (Section~\ref{sec:v5}). We therefore present this element as part of the proposed
+protocol, with its specification and rationale taken from this case, and not as an element whose behaviour we have
+observed. One part of it did act in this case: in the review of version~4, both reviewers objected that placebo
+frequencies built from composite numbers are not null, because their phases are sums of prime phases. That is the
+kind of check this element requires, done on paper before anything was run.
+
+%======================================================================
+\section{Zeta zero spacings against CUE}
+\label{sec:zeta}
+
+\subsection{Data}
+
+We computed 2{,}000{,}000 consecutive nontrivial zeros of $\zeta(s)$ starting at index $n = 10^5$, using
+\texttt{acb.zeta\_zeros} from python-flint~0.9, which wraps Arb, a library for arbitrary-precision midpoint--radius
+interval arithmetic \citep{johansson2017}. Each zero is returned as a certified interval enclosure. The spacings were unfolded as
+\begin{equation}
+  s_n = \frac{\theta(\gamma_{n+1}) - \theta(\gamma_n)}{\pi},
+\end{equation}
+where $\theta$ is the Riemann--Siegel theta function evaluated in Arb at 128 bits and the difference is taken before
+conversion to floating point. The smooth part of the zero-counting function is $1 + \theta(t)/\pi$, so the unfolded
+spacings have mean one by construction; the observed mean of the 1{,}999{,}999 spacings is 1.0000001. No pair of
+consecutive enclosures was ambiguous. The block covers $\log t$ between 11.22 and 13.98, that is,
+$t \approx 7\cdot10^4$ to $1.2\cdot10^6$. These heights are low. For comparison, Odlyzko's later computations
+concern zeros near the $10^{22}$-nd zero \citep{odlyzko2001}; that figure is an index, not a height.
+
+The data sheet of the project also listed two further blocks at higher index, B ($2\cdot10^5$ zeros from
+$n = 10^8$) and C ($5\cdot10^4$ zeros from $n = 10^{10}$), which would have extended the heights to about
+$3\cdot10^9$, and the registered plan refers to that range. Blocks B and C were not computed. Every result in this
+paper comes from the block described above, which we call block A.
+
+Block A is cut into contiguous segments of 20{,}000 spacings, assigned to training, validation and test in the
+fixed repeating pattern training, training, training, validation, test (60/20/20), so that the three partitions cover
+the same range of heights. At every change of partition, 512 spacings are purged, more than the longest context
+considered in the plan plus one. Prediction windows are built after the split and never cross segments.
+
+\subsection{Null process}
+
+The null is the CUE. We generated 1{,}250 Haar-distributed unitary matrices of size $N = 2048$ with the QR
+construction and phase correction of \citet{mezzadri2007}, kept the interior 80\% of the eigenphases of each matrix,
+and unfolded them by $N/2\pi$. Matrices, not windows, were split 60/20/20 into training, validation and test. A second
+independent series of 1{,}250 matrices was generated for the planned CUE-against-CUE control.
+
+The plan states the main limitation of this null explicitly. At the heights used, the effective matrix size of
+\citet{bogomolny2006} is about 2.16 to 2.80 within block A (Appendix~\ref{app:recalc}), and no justified
+construction produces long sequences of spacings from matrices that small. CUE with $N = 2048$ is therefore an
+asymptotic reference. Part of any difference between zeta and CUE is a known finite-height effect, which is itself
+arithmetic in origin \citep{bogomolny1996,bogomolny2006,forrester2015}.
+
+\subsection{Models}
+
+Spacings are first mapped to quantiles with an empirical distribution function conditioned on height (deciles of
+$\log t$), fitted on training data only; CUE has constant height. The quantile transform removes differences in the
+marginal distribution between processes and over height, so that $G$ measures dependence on the history. Each model
+outputs a mixture of eight logistic components on the logit of the next quantile, which defines a proper density on
+$(0,1)$.
+
+Three predictors are trained with identical inputs for both processes:
+\begin{itemize}
+  \item a transformer of about one million parameters (context 64, width 128, two or four layers) that receives the
+  previous 64 transformed spacings and $\log t$;
+  \item the same transformer with the history masked and $\log t$ kept, which is the reference in
+  Equation~\eqref{eq:gain};
+  \item a linear autoregressive model of order 64 with the same mixture head and the same height input.
+\end{itemize}
+The grid was fixed in the plan and is the same for both processes: learning rate in $\{3\cdot10^{-4}, 10^{-3}\}$ and
+two or four layers. Each configuration was trained for 10{,}000 steps with batch size 1{,}024 on a T4 GPU, with two
+seeds.
+
+\subsection{Pre-registration history}
+\label{sec:prereg}
+
+Table~\ref{tab:history} summarizes how the plan evolved. The first version compared a model trained on zeta zeros
+with one trained on CUE spacings by evaluating both on zeta data. The first review (from a GPT-based Codex model)
+pointed out that this transfer penalty does not measure what the history contributes in each process, and replaced
+it with the difference of history gains in Equation~\eqref{eq:D}; the same review noted that CUE with $N = 2048$
+cannot represent finite-height corrections. The second review (from a Claude model) found that the drift of the
+spacing distribution with height could inflate $G_\zeta$ without any dependence between spacings, because a model
+with history can infer the local regime from its inputs; this led to the height-conditioned quantile transform, the
+interleaved partition and the height input to the reference model. It also asked for a positive control with
+injected dependence of known size and for a defined inference procedure for $D$. The third review (a second Codex
+model) checked these fixes and left two partial issues, which were corrected before version~3 was fixed in the
+repository.
+
+\begin{table}[t]
+\centering
+\caption{Versions of the analysis plan and their reviews. Each review was written before any result of the
+version it reviewed was computed; the reviews of v4 were written after the pilot of v3, whose results motivated v4. Source: \texttt{PLAN\_ANALISIS.md} and \texttt{REVISION\_1}--\texttt{5}.}
+\label{tab:history}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+Version & Reviewer family & Main issues raised & Outcome \\
+\midrule
+v1 & GPT (Codex) & Estimand measured a transfer penalty, not history information; CUE 2048 does not control finite height & Revised \\
+v2 & Claude & Height drift could inflate $G_\zeta$; no positive control; inference for $D$ undefined & Revised \\
+v3 & GPT (Codex) & Two partial issues on controls and interpretation & Fixed after corrections \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pilot on validation (Section~\ref{sec:pilot}); diagnosis (Section~\ref{sec:spectrum})}} \\
+\midrule
+v4 & GPT (Codex) and Claude & Answer predicted by the explicit formula; estimand mixes network inefficiency with structure; asymmetric null; placebo not null & Rejected \\
+v5 & --- & Draft, not reviewed (Section~\ref{sec:v5}) & Future work \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Version~3 registered two confirmatory hypotheses: that $D = G_\zeta - G_{\mathrm{CUE}} > 0$, and that $D$ remains
+positive after subtracting the gain of the linear predictor in each process. Its pre-stated interpretation already
+noted that long-range correlations tied to the primes are known \citep{odlyzko1987} and that a positive $D$ would be
+reported as ``additional predictability relative to the universal limit, quantified in bits'', not as new structure.
+It fixed a minimum effect of interest of 0.001 \bitsps{}, block bootstrap for zeta and matrix bootstrap for CUE, a
+two-one-sided test for equivalence, the null controls and the positive control of Section~\ref{sec:controls}, and a
+rule that no hypothesis is interpreted if any control fails. The pilot was to estimate variances and power before the
+test partition was opened.
+
+\subsection{Pilot on the validation split}
+\label{sec:pilot}
+
+Table~\ref{tab:pilot} and Figure~\ref{fig:pilot} report the pilot. All numbers are validation results; the test
+partition was not used. With the best configuration in each process (learning rate $10^{-3}$, four layers for zeta
+and two for CUE), the transformer obtained a history gain of 2.19 \bitsps{} on zeta and 0.156 on CUE. The linear
+autoregressive predictor obtained 0.6154 and 0.1455. The difference between processes for the transformer, 2.03 bits,
+is about 2{,}000 times the minimum effect of interest written in the plan.
+
+\begin{table}[t]
+\centering
+\caption{Pilot on the validation split: history gain $G$ in \bitsps{} (mean over two seeds, with the standard
+deviation between seeds). The reference model without history has $G = 0$ by definition. Source:
+\texttt{cifras.json}, \texttt{piloto\_configuraciones}.}
+\label{tab:pilot}
+\small
+\begin{tabular}{@{}l l l r r@{}}
+\toprule
+Process & Model & Configuration & $G$ (bits) & SD between seeds \\
+\midrule
+Zeta & Transformer & lr $3\cdot10^{-4}$, 2 layers & 1.3964 & 0.0312 \\
+Zeta & Transformer & lr $3\cdot10^{-4}$, 4 layers & 1.5155 & 0.0105 \\
+Zeta & Transformer & lr $10^{-3}$, 2 layers & 1.8002 & 0.0595 \\
+Zeta & Transformer & lr $10^{-3}$, 4 layers & 2.1887 & 0.0253 \\
+Zeta & Linear AR(64) & lr $10^{-3}$ & 0.6154 & 0.0003 \\
+\midrule
+CUE & Transformer & lr $3\cdot10^{-4}$, 2 layers & 0.1557 & 0.0000 \\
+CUE & Transformer & lr $3\cdot10^{-4}$, 4 layers & 0.1557 & 0.0001 \\
+CUE & Transformer & lr $10^{-3}$, 2 layers & 0.1561 & 0.0001 \\
+CUE & Transformer & lr $10^{-3}$, 4 layers & 0.1560 & 0.0000 \\
+CUE & Linear AR(64) & lr $10^{-3}$ & 0.1455 & 0.0003 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figuras/piloto.pdf}
+\caption{History gain on the validation split, in \bitsps{}, for the linear AR(64) predictor and the transformer
+(best configuration per process), on zeta zero spacings and on CUE ($N = 2048$) spacings. Validation results only;
+two seeds. Values as in Table~\ref{tab:pilot}.}
+\label{fig:pilot}
+\end{figure}
+
+Three features of the table matter for interpretation. First, on CUE the transformer adds little over the linear
+predictor (0.1561 against 0.1455), and all four configurations agree to within a few ten-thousandths of a bit. Our
+interpretation, which we did not test, is that this gain is essentially the short-range level repulsion of CUE, which a
+linear model can already represent. Second, on zeta the transformer adds much more than the linear model, and across
+the grid its gain increased with capacity and learning rate, ranging from 1.40 to 2.19 bits. We conjecture, but did
+not check, that a larger or longer-trained model of this kind would gain more; 2.19 bits is the best value observed
+in this grid, not an estimate of the information in the history. Third, the variability between seeds
+is much larger on zeta than on CUE, and with two seeds it is poorly estimated.
+
+A gain of 2.19 \bitsps{} means that, on average over validation windows, the model assigns to the observed next
+spacing a density that is higher than the height-conditioned marginal density by that many bits in log scale. It is
+not a statement that individual zeros can be located to any particular accuracy, and we do not translate it into
+one.
+
+\subsection{Diagnosis: the spectrum of the spacings}
+\label{sec:spectrum}
+
+The explicit formula ties the fluctuating part of the zero-counting function to a formal sum over prime powers,
+\begin{equation}
+  S(t) \sim -\frac{1}{\pi}\sum_{p}\sum_{k\ge 1} \frac{\sin(k t \log p)}{k\, p^{k/2}},
+\end{equation}
+which requires smoothing to be made rigorous \citep{berrykeating1999,bogomolny2013}. Each term oscillates in $t$ with
+angular frequency $k\log p$. Since consecutive zeros near height $t$ are separated by about $2\pi/\log(t/2\pi)$, a
+term of this kind appears in the sequence of spacings, indexed by $n$, at
+\begin{equation}
+  f = \frac{\log p^k}{\log(t/2\pi)} \quad \text{cycles per zero}.
+\end{equation}
+Frequencies above one half cycle per zero, that is $p^k > \sqrt{t/2\pi}$, are aliased onto lower ones. This is the
+mechanism behind the spectral lines that \citet{odlyzko1987} found in the spectrum of normalized spacings: the primes are present in the data, whatever the model
+does with them.
+
+We computed a Hann-windowed periodogram of the training spacings themselves, without any model, in two segments
+at different heights (20{,}000 and 19{,}488 spacings), and divided it by its median (Figure~\ref{fig:spectrum}, Table~\ref{tab:spectrum}). In the segment with
+$\log(t/2\pi) \approx 9.47$, the six strongest peaks lie at 0.0732, 0.116, 0.170, 0.2054, 0.2532 and 0.2709 cycles
+per zero, which agree to within 0.001 with $\log p/\log(t/2\pi)$ for $p = 2, 3, 5, 7, 11, 13$; their power is 322,
+330, 269, 220, 161 and 132 times the median. Prime powers 4, 8 and 9 also appear, at 94, 40 and 69 times the median.
+In the segment with $\log(t/2\pi) \approx 12.11$, the peaks move to the frequencies the formula predicts for the new
+height (Table~\ref{tab:spectrum}). The six strongest peaks there lie at 0.0907, 0.133, 0.1607, 0.1981, 0.2119 and
+0.234 cycles per zero, which correspond to $p = 3, 5, 7, 11, 13$ and $17$. The line for $p = 2$, at 0.0573, is a
+clear peak (3{,}473 times the median) but is not among the six strongest in this segment.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figuras/espectro.pdf}
+\caption{Periodogram (Hann window; power divided by its median, log scale) of two training segments of unfolded zeta
+zero spacings at $\log(t/2\pi) \approx 9.47$ (top) and $12.11$ (bottom). Dashed lines mark $\log p/\log(t/2\pi)$ for
+$p = 2,\ldots,13$. Training data only. The same phenomenon was reported by \citet{odlyzko1987}; it is reproduced here
+as a diagnostic.}
+\label{fig:spectrum}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Spectral peaks in two training segments: predicted frequency $\log q/\log(t/2\pi)$, observed frequency
+(cycles per zero) and power relative to the median of the periodogram. Source: \texttt{cifras.json},
+\texttt{espectro}.}
+\label{tab:spectrum}
+\small
+\begin{tabular}{@{}r rrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$\log(t/2\pi) \approx 9.47$ ($n = 20{,}000$)} & \multicolumn{3}{c}{$\log(t/2\pi) \approx 12.11$ ($n = 19{,}488$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$q$ & Predicted & Observed & Power/median & Predicted & Observed & Power/median \\
+\midrule
+2  & 0.0732 & 0.0732 & 321.8 & 0.0573 & 0.0573 & 3472.9 \\
+3  & 0.1160 & 0.1160 & 330.1 & 0.0907 & 0.0907 & 4374.9 \\
+5  & 0.1699 & 0.1700 & 268.6 & 0.1329 & 0.1330 & 6658.2 \\
+7  & 0.2055 & 0.2054 & 219.8 & 0.1607 & 0.1607 & 5579.4 \\
+11 & 0.2532 & 0.2532 & 161.2 & 0.1981 & 0.1981 & 5939.7 \\
+13 & 0.2708 & 0.2709 & 131.8 & 0.2119 & 0.2119 & 5472.4 \\
+4  & 0.1464 & 0.1464 & 93.5  & 0.1145 & 0.1145 & 1593.6 \\
+8  & 0.2196 & 0.2196 & 39.6  & 0.1718 & 0.1717 & 908.9 \\
+9  & 0.2320 & 0.2319 & 69.4  & 0.1815 & 0.1815 & 2118.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These peaks do not prove anything about primes; they are the known signature of the explicit formula, and they are
+used here only to explain the pilot. A model that sees 64 previous spacings has access to a quasi-periodic signal
+with a few dominant frequencies set by the smallest primes, plus aliased contributions from larger ones. CUE spacings
+have no such lines. That the history is much more informative for zeta than for CUE is what one should expect, and
+the outcome of the pre-registered confirmatory hypothesis $D > 0$ was predicted by theory before it was tested. We have not
+checked which of these frequencies the transformer actually uses; the paper measures the information
+available in its input and the size of its gain, not its internal representation. A linear probe
+of the model's hidden state against the phases $\gamma_n \log p$ was proposed as exploratory in the rejected
+version~4 and was not run.
+
+\subsection{What the pilot changed}
+\label{sec:v5}
+
+The pilot and the diagnosis led to an amendment (version~4) that kept the version~3 hypotheses as descriptive and
+asked a new main question: once the model is given the phases $k\gamma_n\log p$ of all prime powers up to
+$X = 1000$, does the history still carry more information for zeta than for CUE? Both reviewing models rejected it.
+Their main objection was that the answer was again expected from theory: with $\log(t/2\pi)$ between about 9.4 and 12.1, primes
+above 1000 still contribute to the oscillations of $S(t)$, so ``structure remains beyond the primes up to 1000''
+is what the explicit formula predicts. They also pointed out that a network with about one million parameters and
+many sinusoidal inputs is not an efficient evaluator of the explicit formula, so residual gain from the
+history could reflect the network's inefficiency rather than structure; that the CUE arm did not receive comparable
+inputs; that placebo frequencies built from composite numbers are not null, because their phases are sums of prime
+phases; and that the planned threshold had been chosen after seeing the pilot's variance.
+
+A fifth version was drafted but not reviewed, and the project was paused. It replaces the network-based prime inputs
+by a predictor built directly from a smoothed, truncated explicit formula without any learning, measures a curve of
+bits gained as arithmetic information is added, and introduces the ``primes only'' surrogate of
+Section~\ref{sec:controls} as a symmetric control in which all arithmetic is known by construction. Its decision rule
+interprets the main contrast only if a leakage test passes, the surrogate recovers the arithmetic (the
+explicit-formula predictor gains in the surrogate at least 90\% of what it gains on zeta), and the CUE-against-CUE
+control of version~3 returns approximately zero. None of this was run, and we report no result from it.
+
+%======================================================================
+\section{Scope and limitations}
+\label{sec:scope}
+
+We list the limitations together, because each of them bounds what the results above can be taken to mean.
+
+\begin{enumerate}
+  \item \textbf{No test-set results.} Every number in this paper comes from training or validation data. The test
+  partitions of both zeta and CUE were never opened. The pilot results are exploratory and were used to calibrate the
+  design.
+  \item \textbf{The main contrast was expected.} That the history of spacings is more informative for zeta zeros than
+  for CUE is predicted by the explicit formula \citep{berry1985,bogomolny1996,berrykeating1999}, and the spectral peaks
+  that explain it were observed by \citet{odlyzko1987}. The difference is not a discovery, and the periodogram is a
+  known diagnostic, not evidence about primes.
+  \item \textbf{Available information, not mechanism.} We showed that the input to the model
+  contains the prime frequencies and that the model gains many bits from it. We did not show which features the
+  transformer uses.
+  \item \textbf{Low heights, one block.} The zeros lie at $t \approx 7\cdot10^4$ to $1.2\cdot10^6$. The higher blocks
+  B and C listed in the data sheet were not computed, so nothing is said about how the gain changes at larger
+  heights, where finite-height effects are smaller.
+  \item \textbf{Asymptotic null.} CUE with $N = 2048$ is an asymptotic reference. The effective size at these heights
+  is about 2.16 to 2.80 \citep{bogomolny2006}, and part of the zeta--CUE difference is a known finite-height correction,
+  itself of arithmetic origin.
+  \item \textbf{Controls not run.} The null and positive controls of Section~\ref{sec:controls}, including the
+  ``primes only'' surrogate, were specified but not run. The pilot numbers have therefore not passed the checks that
+  the plan requires before any confirmatory interpretation.
+  \item \textbf{Two seeds.} The between-seed standard deviations come from two seeds, one degree of freedom each,
+  and are poorly estimated; the pre-registered design called for five.
+  \item \textbf{Unsaturated model.} The zeta transformer improved with capacity across the grid. We conjecture that
+  a larger or longer-trained model would gain more than 2.19 \bitsps{}, which is the best value observed, not an
+  estimate of the information in the history. Conversely, on CUE a different architecture might extract slightly
+  more.
+  \item \textbf{Bits are not point predictions.} The gain is an average log-likelihood ratio relative to a
+  height-conditioned marginal. It does not say how accurately individual zeros can be located.
+  \item \textbf{Nothing about the Riemann hypothesis.} The zeros were computed as certified interval enclosures, but no
+  part of this work bears on the truth of the Riemann hypothesis.
+  \item \textbf{One case of model review.} The reviews by models of two families found different problems in this
+  project. This is one case. It does not measure how often such reviews catch errors, how often they raise spurious
+  ones, or how they compare with human review \citep{liang2024,checco2021}.
+  \item \textbf{Rejected and unfinished designs.} Version~4 was rejected as tautological, and version~5 is an
+  unreviewed draft. The question that the protocol suggests is interesting (what the history adds beyond an explicit
+  arithmetic predictor) has not been answered.
+\end{enumerate}
+
+%======================================================================
+\section{Lessons}
+\label{sec:lessons}
+
+\paragraph{Run the pilot before refining power calculations.}
+The plan devoted much effort to power for a minimum effect of 0.001 \bitsps{}, with block-bootstrap sensitivity
+analyses and equivalence tests. The pilot showed an effect about 2{,}000 times larger. An early, rough pilot on validation data would have shown that the confirmatory question was not
+in doubt.
+
+\paragraph{Check whether theory already answers the question.}
+Both the original hypothesis and its first amendment had answers predicted by the explicit formula. A hypothesis whose
+sign is predicted by theory can be a useful consistency check, but it should be registered as such. The comparison
+that carries information is with the best theory-based predictor, not with a null that theory already says is wrong.
+
+\paragraph{Different reviewers found different problems.}
+In this project, the GPT-based reviews concentrated on the definition of the estimand, finite-size theory, power and
+leakage; the Claude-based reviews concentrated on drift, missing controls and the interpretation of the amendments.
+Both rejected version~4, for overlapping but not identical reasons. This is consistent with using more than one
+family, but it is one project, and we did not measure the rate of false alarms.
+
+\paragraph{Make the null symmetric.}
+Several review comments concerned asymmetries between the arms: inputs that only one arm received,
+hyperparameters fixed from one arm, differing bootstrap schemes. A null process is only informative if
+the pipeline treats it exactly as it treats the data.
+
+\paragraph{Separate the estimator's inefficiency from structure.}
+A residual gain after giving a network some theoretical inputs can mean that the network failed to use them. A
+predictor that evaluates the theory directly, and a surrogate in which the theory is the only structure, are needed
+before a residual can be read as structure.
+
+\paragraph{Check that controls are what they claim to be.}
+The composite-frequency placebo of version~4 looked like a null and was not. Adversarial nulls and positive controls
+are only useful if they are designed with the same care as the main analysis and checked, on paper and then in
+simulation \citep{morris2019}, before the real outcomes are opened. The same protocol of adversarial synthetic nulls
+was applied, in separate work, to data on people's preferences among large language models (``Can existing LLM
+preference data detect human--AI chemistry?'', in preparation); that case is not reported here.
+
+\paragraph{Low cost does not remove the need for these steps.}
+The pilot used US\$7.55 of GPU time and about US\$1 of CPU time for the matrices; zero computation and analysis ran on
+a two-core virtual machine. The cost did not include subscriptions to the language-model services used for review.
+Cheap computation makes it tempting to skip the plan; the plan is what made the pilot interpretable.
+
+%======================================================================
+\section{Extensions}
+\label{sec:extensions}
+
+The protocol is not specific to zeta zeros. We list extensions that it suggests; none was carried out.
+
+\begin{itemize}
+  \item \textbf{The unfinished zeta question.} A curve, in bits and out of sample, of how much of the next spacing
+  can be predicted as arithmetic information is added through a non-learned explicit-formula predictor, together with
+  the residual gain of the history beyond it, compared with a ``primes only'' surrogate (Section~\ref{sec:v5}), after
+  the null and positive controls of Section~\ref{sec:controls} have passed. Computing blocks B and C, and evaluating
+  on a separate block for extrapolation, would also address the height limitation.
+  \item \textbf{What the model hears.} A linear probe of the transformer's hidden state against the phases
+  $\gamma_n\log p$, or the gain lost when individual prime frequencies are removed from the input by filtering,
+  would test which primes the model actually uses.
+  \item \textbf{Other $L$-functions.} For Dirichlet $L$-functions and $L$-functions of elliptic curves, the explicit
+  formula involves characters or Fourier coefficients, and the corresponding spectral lines and random-matrix nulls
+  are different.
+  \item \textbf{Quantum chaotic and nuclear spectra} compared with GOE or GUE, where periodic orbits play the role of
+  primes \citep{berry1985}.
+  \item \textbf{Financial or climate series} compared with nulls with known autocorrelation, such as IAAFT surrogates
+  \citep{schreiber1996}.
+  \item \textbf{Claims that ``AI discovers structure'' in science.} Measuring the gain in bits against an explicit null
+  and against the best theory-based predictor before making such a claim.
+  \item \textbf{Interpretation by program search.} Symbolic regression with PySR \citep{cranmer2023} on the residual
+  of an explicit-formula predictor, or program evolution in the style of AlphaEvolve \citep{novikov2025} with
+  OpenEvolve \citep{openevolve}, with validation bits as fitness, could check whether what is learned matches known
+  theory, for instance weights proportional to $1/\sqrt{p}$. These are proposals; no result is available.
+\end{itemize}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Two results must be kept apart. First, a small transformer trained on the spacings of Riemann zeta zeros gains, on
+validation data, 2.19 \bitsps{} from the history of the previous 64 spacings, against 0.156 for CUE. Second, a
+periodogram of the spacings themselves, computed without any model, shows the prime lines that the explicit formula
+predicts; this is the known diagnostic of \citet{odlyzko1987}. Putting these together: according
+to theory, the information that the model exploits is, in the data, associated with the primes. We have not shown
+which frequencies the transformer uses; probing the model is left as an extension (Section~\ref{sec:extensions}).
+
+What we offer is the protocol that produced and bounded that number: a gain in bits against an explicit null, an
+iterated pre-registration reviewed by models of two families, a pilot on validation, a diagnosis with known theory,
+and synthetic nulls and controls with known answers. In this case the protocol showed, before the test partition was
+spent, that the pre-registered hypothesis and its first amendment were not informative. The informative question,
+what the history adds beyond an explicit-formula predictor, remains open, and the controls that would make an answer
+to it credible have been specified but not run.
+
+%======================================================================
+\section*{Use of AI tools}
+This work was carried out with extensive use of AI tools, under the author's direction and responsibility. AI
+systems are not authors; the author reviewed the analyses, figures, numbers and citations and is accountable for
+all content.
+
+\paragraph{What AI was used for.}
+(i) Literature search and review: novelty searches and an adversarial ``sceptic'' review of the research idea, run
+with Codex; (ii) code: the scripts that compute and unfold the zeros, sample the CUE matrices, train the models, run
+the pilot and the spectral analysis, and produce the figures; (iii) corroboration: independent re-checking of results,
+numbers and references against their sources, including the recalculations in Appendix~\ref{app:recalc} and the
+corrections they led to; (iv) design review: iterative review of the pre-registered analysis plan by Codex
+(gpt-6.3-astra), Claude Sonnet~5.5 and Codex (gpt-6.2-sol), whose effect on the design, including the rejection of
+version~4, is reported in Section~\ref{sec:prereg} and Table~\ref{tab:history}; (v) writing: drafting and editing the
+manuscript with Claude Opus~5.5 from an anchored list of findings.
+
+\paragraph{Stack.}
+A custom research harness (the author's \emph{Master} repository: skills, templates and validators) orchestrating
+Anthropic's Claude (Claude Code with Claude Opus~5.5 and Claude Sonnet~5.5) and OpenAI's Codex (gpt-6.3-astra and
+gpt-6.2-sol); Modal for GPU (T4) and CPU computation; Arb through python-flint, PyTorch and NumPy. Numbers in the paper
+are anchored to scripts or to the findings file (see the replication materials); not every number comes from a
+script, since some (for instance the count and content of the reviews) come from reading the documents of the
+project.
+
+\section*{Code and data availability}
+All scripts (zero computation and unfolding, CUE sampling, models, pilot, spectrum and figure generation) are in the
+public repository \url{https://github.com/CamiloVga/zeta-zero-spacings-bits}, together with the analysis plans, the model reviews and the derived figures in
+\texttt{cifras.json}. The zeros are not distributed but can be recomputed with Arb \citep{johansson2017} through
+python-flint, and the CUE matrices can be regenerated from the stored seeds. The test partitions remain unopened.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Recomputed quantities}
+\label{app:recalc}
+
+The script \texttt{paper/v3/scripts/recalculo.py} recomputes, from \texttt{cifras.json} only, the quantities derived
+in the text. From the range of $\log t$ in block A (11.22 to 13.98), $t$ runs from about $7.5\cdot10^4$ to
+$1.18\cdot10^6$ and $\log(t/2\pi)$ from 9.39 to 12.15; with $\Lambda = 1.57315$ the effective CUE size of
+\citet{bogomolny2006} is 2.16 to 2.80. The predicted frequencies $\log q/\log(t/2\pi)$ reproduce the tabulated ones
+to within 0.0001. The tabulated predicted frequencies are rounded to four decimals, and the observed peaks differ
+from these rounded values by at most 0.0001 cycles per zero in both segments; this is a statement about the rounded
+table, not a precision of the peak frequencies. In the segment at
+$\log(t/2\pi) \approx 12.11$, five of the six strongest peaks match $q = 3, 5, 7, 11, 13$ in
+Table~\ref{tab:spectrum}, and the sixth, at 0.234, matches $\log 17/\log(t/2\pi) = 0.2340$. The difference between
+the zeta and CUE history gains of the transformer is $2.1887 - 0.1561 = 2.0326$ bits, about 2{,}033 times 0.001.
+Across the grid, the zeta transformer ranges from 1.3964 to 2.1887 bits and the CUE transformer from 0.1557 to
+0.1561. Figure~\ref{fig:pilot} is redrawn from \texttt{cifras.json} by \texttt{paper/v3/scripts/figura\_piloto.py}.
+
+\end{document}

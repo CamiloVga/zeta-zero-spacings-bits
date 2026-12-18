@@ -1,0 +1,30 @@
+t: 74,921 a 1,183,767
+log(t/2pi): 9.386 a 12.146
+N_eff: 2.16 a 2.80
+tramo_0 q= 2: log q/L = 0.0732  predicha(json) = 0.0732  observada = 0.0732  potencia/mediana = 321.8
+tramo_0 q= 3: log q/L = 0.1160  predicha(json) = 0.116  observada = 0.116  potencia/mediana = 330.1
+tramo_0 q= 5: log q/L = 0.1700  predicha(json) = 0.1699  observada = 0.17  potencia/mediana = 268.6
+tramo_0 q= 7: log q/L = 0.2055  predicha(json) = 0.2055  observada = 0.2054  potencia/mediana = 219.8
+tramo_0 q=11: log q/L = 0.2532  predicha(json) = 0.2532  observada = 0.2532  potencia/mediana = 161.2
+tramo_0 q=13: log q/L = 0.2708  predicha(json) = 0.2708  observada = 0.2709  potencia/mediana = 131.8
+tramo_0 q= 4: log q/L = 0.1464  predicha(json) = 0.1464  observada = 0.1464  potencia/mediana = 93.5
+tramo_0 q= 8: log q/L = 0.2196  predicha(json) = 0.2196  observada = 0.2196  potencia/mediana = 39.6
+tramo_0 q= 9: log q/L = 0.2320  predicha(json) = 0.232  observada = 0.2319  potencia/mediana = 69.4
+tramo_0: máx |observada - predicha| = 0.0001
+tramo_0: seis más fuertes = [0.0732, 0.116, 0.17, 0.2054, 0.2532, 0.2709]; q de la tabla entre ellos = ['2', '3', '5', '7', '11', '13']; picos fuera de la tabla = []
+tramo_95 q= 2: log q/L = 0.0573  predicha(json) = 0.0573  observada = 0.0573  potencia/mediana = 3472.9
+tramo_95 q= 3: log q/L = 0.0907  predicha(json) = 0.0907  observada = 0.0907  potencia/mediana = 4374.9
+tramo_95 q= 5: log q/L = 0.1329  predicha(json) = 0.1329  observada = 0.133  potencia/mediana = 6658.2
+tramo_95 q= 7: log q/L = 0.1607  predicha(json) = 0.1607  observada = 0.1607  potencia/mediana = 5579.4
+tramo_95 q=11: log q/L = 0.1981  predicha(json) = 0.1981  observada = 0.1981  potencia/mediana = 5939.7
+tramo_95 q=13: log q/L = 0.2119  predicha(json) = 0.2119  observada = 0.2119  potencia/mediana = 5472.4
+tramo_95 q= 4: log q/L = 0.1145  predicha(json) = 0.1145  observada = 0.1145  potencia/mediana = 1593.6
+tramo_95 q= 8: log q/L = 0.1718  predicha(json) = 0.1718  observada = 0.1717  potencia/mediana = 908.9
+tramo_95 q= 9: log q/L = 0.1815  predicha(json) = 0.1815  observada = 0.1815  potencia/mediana = 2118.6
+tramo_95: máx |observada - predicha| = 0.0001
+tramo_95: seis más fuertes = [0.0907, 0.133, 0.1607, 0.1981, 0.2119, 0.234]; q de la tabla entre ellos = ['3', '5', '7', '11', '13']; picos fuera de la tabla = [0.234]
+tramo_95: pico 0.234 frente a log 17 / L = 0.2340
+D_val = 2.1887 - 0.1561 = 2.0326 bits; cociente con 0,001 = 2,033
+AR(64): zeta 0.6154, CUE 0.1455; diferencia lineal = 0.4699 bits
+Transformer zeta, rango sobre la rejilla: 1.3964 a 2.1887
+Transformer CUE, rango sobre la rejilla: 0.1557 a 0.1561 (amplitud 0.0004)
